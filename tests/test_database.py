@@ -6,12 +6,6 @@ from database.connection import SCHEMA_VERSION, connect, initialize
 
 
 @pytest.fixture
-def conn():
-    connection = connect(":memory:")
-    initialize(connection)
-    yield connection
-    connection.close()
-
 
 def test_initialize_creates_tasks_table(conn):
     tables = conn.execute(
