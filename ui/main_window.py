@@ -1,12 +1,13 @@
-from PySide6.QtWidgets import QMainWindow, QLabel
+from PySide6.QtWidgets import QMainWindow
+
+from ui.task_view import TaskView
 
 
 class MainWindow(QMainWindow):
-    def __init__(self):
+    def __init__(self, task_service):
         super().__init__()
 
         self.setWindowTitle("Daymark")
         self.resize(900, 600)
 
-        placeholder = QLabel("Daymark is running.")
-        self.setCentralWidget(placeholder)
+        self.setCentralWidget(TaskView(task_service))
