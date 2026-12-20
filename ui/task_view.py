@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 
 from core.errors import NotFoundError, ValidationError
 from core.models import Priority
+from ui.task_dialog import TaskDialog
 
 
 class TaskView(QWidget):
@@ -82,6 +83,7 @@ class TaskView(QWidget):
         self.deadline_check.toggled.connect(self.deadline_input.setEnabled)
         complete_button.clicked.connect(self.complete_selected)
         delete_button.clicked.connect(self.delete_selected)
+        self.table.doubleClicked.connect(self.edit_selected)
 
     # ---------- handlers ----------
 
@@ -102,6 +104,22 @@ class TaskView(QWidget):
             return
 
         self.title_input.clear()
+        self.refresh()
+
+    def edit_selected(self):
+        task_id = self._selected_task_id()
+        if task_id is None:
+            return
+
+        try:
+            task = self.service.get_task(task_id)
+        except NotFoundError as error:
+            QMessageBox.warning(self, "Task not found", str(error))
+            self.refresh()
+            return
+
+        dialog = TaskDialog(task, self.service, self)
+        dialog.exec()
         self.refresh()
 
     def complete_selected(self):
